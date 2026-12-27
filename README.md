@@ -28,4 +28,4 @@ The app itself stays offline once installed. Android Studio needs internet only 
 
 The repository includes [`.github/workflows/build-apk.yml`](.github/workflows/build-apk.yml). Push this folder to a GitHub repository, then open the repository's **Actions** tab and run **Build EditFile APK**. When it completes, download the `EditFile-debug-apk` artifact. Its APK is ready to install on your phone.
 
-The workflow uses GitHub's Ubuntu runner, Java 17, Android SDK 35, and Gradle 8.9. It is set to build only a debug APK and does not need Android Studio or a Gradle wrapper in the repository.
+The workflow uses GitHub's Ubuntu runner, Java 17, Android SDK 35, and Gradle 8.9. The Android setup action installs the command line tools and accepts the SDK licenses before the workflow calls `sdkmanager`. It is set to build only a debug APK and does not need Android Studio or a Gradle wrapper in the repository.
