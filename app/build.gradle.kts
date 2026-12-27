@@ -8,6 +8,11 @@ android {
     namespace = "com.editfile.offline"
     compileSdk = 35
 
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
     defaultConfig {
         applicationId = "com.editfile.offline"
         minSdk = 26
@@ -19,6 +24,10 @@ android {
     buildFeatures {
         compose = true
         buildConfig = true
+    }
+
+    kotlinOptions {
+        jvmTarget = "17"
     }
 
     packaging {
