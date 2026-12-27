@@ -317,10 +317,11 @@ private fun PdfViewer(uri: Uri) {
         }
     }
     Column(Modifier.fillMaxSize()) {
-        when (val result = rendered) {
-            null -> Loading()
-            is Result.Failure -> Text("Could not render PDF. ${result.exceptionOrNull()?.message ?: ""}")
-            is Result.Success -> {
+        val result = rendered
+        when {
+            result == null -> Loading()
+            result.isFailure -> Text("Could not render PDF. ${result.exceptionOrNull()?.message ?: ""}")
+            else -> {
                 val page = result.getOrThrow()
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
                     OutlinedButton(onClick = { requestedPage = max(0, page.index - 1) }, enabled = page.index > 0) { Text("Previous") }
